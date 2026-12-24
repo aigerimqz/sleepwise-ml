@@ -1,0 +1,40 @@
+# SleepWise
+
+Explainable prediction of short sleep, sleep duration and irregular sleep schedule
+from meal timing, caffeine, alcohol, physical activity and basic profile.
+Machine Learning final project, KBTU, December 2026.
+
+Data: NHANES August 2021 – August 2023 (CDC, public). Adults aged 18–60.
+
+## Run
+
+```bash
+pip install -r requirements.txt
+python scripts/download_data.py          # downloads 6 .xpt files into data/raw/
+jupyter notebook notebooks/              # run notebooks in order: 01, 02, ...
+```
+
+## Structure
+
+| Path | What it is |
+|---|---|
+| `src/sleepwise/data.py` | data pipeline: targets, features, cohort filters, leakage check |
+| `notebooks/01_data_pipeline_eda.ipynb` | runs the pipeline, participant flow, EDA figures |
+| `scripts/download_data.py` | downloads NHANES files from the CDC website |
+| `data/processed/` | final dataset (one row per adult) and participant flow |
+| `reports/figures/` | figures for the report and slides |
+
+## Targets
+
+| Task | Definition |
+|---|---|
+| T1 | short sleep: weekday sleep (SLD012) < 7 h |
+| T2 | weekday sleep duration in hours |
+| T3 | irregular schedule: \|mid-sleep weekend − mid-sleep weekday\| ≥ 2 h |
+
+## Feature definitions
+
+- first / last meal = first / last eating occasion with ≥ 50 kcal (Teixeira et al., 2024)
+- the day starts at 05:00, so 00:30 = 24.5 h (Yan et al., 2024)
+- implausible energy intake excluded (women < 500 or > 3500 kcal, men < 800 or > 4000 kcal)
+- no feature is built from bed or wake time (leakage check in `data.py`)

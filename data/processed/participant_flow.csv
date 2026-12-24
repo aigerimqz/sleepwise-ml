@@ -1,0 +1,8 @@
+step,n
+NHANES 2021-2023 participants (DEMO_L),11933
+aged 18-60,4838
+not pregnant,4797
+reliable day-1 dietary recall (DR1DRSTZ = 1),2733
+plausible energy intake,2550
+at least one eating occasion >= 50 kcal,2550
+"valid weekday sleep duration (T1, T2)",2517
