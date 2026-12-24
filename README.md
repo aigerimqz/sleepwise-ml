@@ -14,6 +14,28 @@ python scripts/download_data.py          # downloads 6 .xpt files into data/raw/
 jupyter notebook notebooks/              # run notebooks in order: 01, 02, ...
 ```
 
+## Web app
+
+```bash
+python -m uvicorn api.main:app
+```
+
+Open http://127.0.0.1:8000 in the browser. The built site is in `frontend/dist`, so Node.js is not needed to run it.
+API description: http://127.0.0.1:8000/docs
+
+To change the site, install Node.js, keep the API running and use a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev        # development version on http://localhost:5173
+npm run build      # updates frontend/dist
+```
+
+Tests: `python -m pytest tests`
+
+Caffeine and alcohol are converted from everyday units: a cup of coffee is 95 mg of caffeine, a cup of tea is 47 mg, one drink is 14 g of alcohol.
+
 ## Structure
 
 | Path | What it is |
@@ -25,6 +47,10 @@ jupyter notebook notebooks/              # run notebooks in order: 01, 02, ...
 | `notebooks/04_evaluation.ipynb` | classification metrics, risk levels, T2 errors, errors by sex, age and BMI |
 | `src/sleepwise/evaluation.py` | risk levels and errors by group |
 | `src/sleepwise/modeling.py` | model definitions, bootstrap confidence intervals |
+| `src/sleepwise/predict.py` | prediction for one person: features, risk levels, SHAP factors, tips |
+| `api/main.py` | FastAPI service: `/predict`, `/whatif`, `/health` |
+| `frontend/` | React site |
+| `tests/` | API tests |
 | `models/` | trained XGBoost models + `metadata.json` (features, ranges, thresholds, test metrics) and `risk_levels.json` (score limits for low, medium and high) |
 | `scripts/download_data.py` | downloads NHANES files from the CDC website |
 | `data/processed/` | final dataset (one row per adult) and participant flow |

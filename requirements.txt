@@ -6,3 +6,7 @@ shap>=0.44
 matplotlib>=3.7
 seaborn>=0.12
 jupyter
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+pytest>=8.0
