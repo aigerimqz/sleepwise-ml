@@ -1,0 +1,13 @@
+,,model,best params,CV ROC-AUC,threshold,time (s),CV MAE (h)
+T1,0,Dummy,-,0.500 ± 0.000,0.5,0.0,
+T1,1,Logistic regression,{'model__C': 0.01},0.595 ± 0.020,0.4,0.2,
+T1,2,Random forest,"{'model__max_depth': 4, 'model__min_samples_leaf': 30}",0.629 ± 0.029,0.46,6.6,
+T1,3,XGBoost,"{'learning_rate': 0.03, 'max_depth': 2}",0.612 ± 0.019,0.39,2.2,
+T2,0,Dummy,-,,,0.0,1.093 ± 0.023
+T2,1,Ridge regression,{'model__alpha': 100.0},,,0.1,1.072 ± 0.024
+T2,2,Random forest,"{'model__max_depth': 8, 'model__min_samples_leaf': 30}",,,6.9,1.065 ± 0.023
+T2,3,XGBoost,"{'learning_rate': 0.03, 'max_depth': 2}",,,1.8,1.076 ± 0.017
+T3,0,Dummy,-,0.500 ± 0.000,0.5,0.0,
+T3,1,Logistic regression,{'model__C': 0.01},0.637 ± 0.020,0.51,0.2,
+T3,2,Random forest,"{'model__max_depth': 8, 'model__min_samples_leaf': 10}",0.640 ± 0.022,0.38,6.7,
+T3,3,XGBoost,"{'learning_rate': 0.03, 'max_depth': 2}",0.625 ± 0.028,0.43,2.1,

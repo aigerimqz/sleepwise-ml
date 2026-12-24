@@ -1,0 +1,6 @@
+scenario,people affected,"Δ p(short sleep), pp","Δ sleep, min",model direction (risk),literature
+last caffeine no later than 14:00,263,"-0.9 [-1.2, -0.7]","+0.7 [+0.4, +1.1]",decrease,decrease (strong evidence)
+caffeine amount halved,434,"+0.9 [+0.8, +1.0]","-0.3 [-0.4, -0.2]",increase,decrease (strong evidence)
+last meal no later than 19:30,294,"-4.3 [-5.0, -3.6]","+9.0 [+7.8, +10.1]",decrease,decrease (mixed evidence)
+no alcohol,89,"-1.5 [-2.1, -1.0]","+4.4 [+3.3, +5.6]",decrease,decrease (strong evidence)
+moderate activity raised to 150 min/wk,304,"-2.0 [-2.6, -1.5]","-1.6 [-2.1, -1.1]",decrease,unclear in our sources

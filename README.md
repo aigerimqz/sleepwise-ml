@@ -20,6 +20,10 @@ jupyter notebook notebooks/              # run notebooks in order: 01, 02, ...
 |---|---|
 | `src/sleepwise/data.py` | data pipeline: targets, features, cohort filters, leakage check |
 | `notebooks/01_data_pipeline_eda.ipynb` | runs the pipeline, participant flow, EDA figures |
+| `notebooks/02_models.ipynb` | model ladder for T1–T3, 5-fold CV, test metrics with 95% CI, age-subgroup experiment |
+| `notebooks/03_explain_whatif.ipynb` | SHAP (global, fold stability, one person) and what-if analysis |
+| `src/sleepwise/modeling.py` | model definitions, bootstrap confidence intervals |
+| `models/` | trained XGBoost models + `metadata.json` (features, ranges, thresholds, test metrics) |
 | `scripts/download_data.py` | downloads NHANES files from the CDC website |
 | `data/processed/` | final dataset (one row per adult) and participant flow |
 | `reports/figures/` | figures for the report and slides |
