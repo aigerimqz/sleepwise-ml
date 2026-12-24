@@ -1,0 +1,13 @@
+task,data,level,people,real share
+T1,train (CV),low,671,0.143
+T1,train (CV),medium,939,0.207
+T1,train (CV),high,403,0.328
+T1,test,low,153,0.176
+T1,test,medium,236,0.199
+T1,test,high,115,0.278
+T3,train (CV),low,667,0.142
+T3,train (CV),medium,933,0.219
+T3,train (CV),high,401,0.344
+T3,test,low,164,0.177
+T3,test,medium,230,0.23
+T3,test,high,107,0.383
