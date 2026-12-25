@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  batch:
+    build: .
+    command: ["python", "batch/predict_batch.py"]
+    environment:
+      BATCH_DB: /data/sleepwise.db
+      BATCH_MINUTES: 5
+    volumes:
+      - batch-data:/data
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: mlflow/Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  log-models:
+    build:
+      context: .
+      dockerfile: mlflow/Dockerfile
+    command: ["python", "mlflow/log_models.py"]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+volumes:
+  batch-data:
+  mlflow-data:
