@@ -36,6 +36,33 @@ Tests: `python -m pytest tests`
 
 Caffeine and alcohol are converted from everyday units: a cup of coffee is 95 mg of caffeine, a cup of tea is 47 mg, one drink is 14 g of alcohol.
 
+## Docker
+
+Install and start Docker Desktop, then run:
+
+```bash
+docker compose up --build
+```
+
+| Address | What it is |
+|---|---|
+| http://localhost:8000 | site |
+| http://localhost:8000/docs | API in Swagger: `/health`, `/predict`, `/whatif` |
+| http://localhost:5000 | MLflow: experiments and Model Registry |
+
+The first start takes several minutes. `Ctrl+C` stops everything, `docker compose down` removes the containers. The data stays in Docker volumes.
+
+- `app`: site and API
+- `mlflow`: tracking server with a SQLite database
+- `log-models`: runs once and saves the parameters, metrics and models from notebook 02 in MLflow, it does not train again
+- `batch`: every 5 minutes reads new people from SQLite (table `input_data`), predicts and writes to the table `predictions`. New data is simulated with people from the test set, 50 at a time
+
+See the last batch predictions:
+
+```bash
+docker compose exec batch python -c "import sqlite3; print(*sqlite3.connect('/data/sleepwise.db').execute('SELECT * FROM predictions ORDER BY id DESC LIMIT 5'), sep='\n')"
+```
+
 ## Structure
 
 | Path | What it is |
@@ -50,7 +77,10 @@ Caffeine and alcohol are converted from everyday units: a cup of coffee is 95 mg
 | `src/sleepwise/predict.py` | prediction for one person: features, risk levels, SHAP factors, tips |
 | `api/main.py` | FastAPI service: `/predict`, `/whatif`, `/health` |
 | `frontend/` | React site |
-| `tests/` | API tests |
+| `mlflow/` | MLflow image and the script that saves the models |
+| `batch/` | scheduled batch predictions |
+| `Dockerfile`, `docker-compose.yml` | the whole system in Docker |
+| `tests/` | API and batch tests |
 | `models/` | trained XGBoost models + `metadata.json` (features, ranges, thresholds, test metrics) and `risk_levels.json` (score limits for low, medium and high) |
 | `scripts/download_data.py` | downloads NHANES files from the CDC website |
 | `data/processed/` | final dataset (one row per adult) and participant flow |
