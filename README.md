@@ -73,6 +73,9 @@ docker compose exec batch python -c "import sqlite3; print(*sqlite3.connect('/da
 | `notebooks/03_explain_whatif.ipynb` | SHAP (global, fold stability, one person) and what-if analysis |
 | `notebooks/04_evaluation.ipynb` | classification metrics, risk levels, T2 errors, errors by sex, age and BMI |
 | `src/sleepwise/evaluation.py` | risk levels and errors by group |
+| `notebooks/05_survey_external_validation.ipynb` | pilot external test on 101 KBTU students (anonymous survey) |
+| `src/sleepwise/survey.py` | maps survey answers to the model's features and targets |
+| `data/survey/` | anonymous survey answers (no timestamps, no names) and mapped features |
 | `src/sleepwise/modeling.py` | model definitions, bootstrap confidence intervals |
 | `src/sleepwise/predict.py` | prediction for one person: features, risk levels, SHAP factors, tips |
 | `api/main.py` | FastAPI service: `/predict`, `/whatif`, `/health` |

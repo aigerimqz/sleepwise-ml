@@ -1,0 +1,10 @@
+,NHANES 18-60,NHANES 18-30,KBTU students
+n,2517,644,101
+median first meal,09:00,10:00,10:45
+median last meal,20:00,20:30,21:45
+eat after 21:00,37%,45%,65%
+"median caffeine, mg",98,40,135
+"weekday sleep, h (mean)",7.65,7.97,7.65
+short sleep (<7 h),21%,17%,22%
+"social jetlag, h (mean)",1.29,1.74,1.82
+irregular (>=2 h),22%,32%,46%
